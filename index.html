@@ -3,9 +3,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="refresh" content="3600">
-<title>Paw Press • Daily animal news</title>
+<title>Harp Press • @title</title>
 <style>
-body{background:#faf6ea;color:#173f36;margin:0 auto;width:min(92%,830px);font:16px Arial,sans-serif}
+:root{
+  --paper:#f6f2fc;
+  --ink:#38254e;
+  --violet:#63448d;
+  --rule:#cebfdf;
+  --peach:#ffbc88;
+  --wash:#ffeadc;
+  --rust:#954025;
+  --card:#fffcff;
+  --teal:#17645e;
+  --ochre:#76500d;
+}
+
+body{background:var(--paper);color:var(--ink);margin:0 auto;width:min(92%,830px);font:16px Arial,sans-serif}
 header,footer,a{display:flex;align-items:center;justify-content:space-between;gap:1rem}
 header,footer,small{font:bold 12px/1.5 Arial,sans-serif;text-transform:uppercase;letter-spacing:.09em}
 header{padding:24px 0 12px;border-bottom:2px solid}
@@ -15,30 +28,109 @@ h1{font-size:clamp(40px,10vw,100px);letter-spacing:-.065em;line-height:1}
 p{margin:12px 0 24px;line-height:1.4}
 section{padding-top:28px}
 svg{width:24%;flex:none}
-a{padding:22px 8px;text-decoration:none;color:inherit;border-bottom:1px solid #aebaae}
-a:hover,a:focus-visible{background:#f5e8ce}
+a{padding:22px 8px;text-decoration:none;color:inherit;border-bottom:1px solid var(--rule)}
+a:hover,a:focus-visible{background:var(--wash)}
 a div{flex:1}
-small,b{color:#a13e20}
+small,b{color:var(--rust)}
 b{font-size:26px;font-style:italic;width:7%}
 h2{font-size:clamp(19px,3vw,27px);line-height:1.16;margin-top:5px}
 span{font-size:24px}
 footer{padding:20px 0 36px;flex-wrap:wrap}
 @media(max-width:520px){header,small,footer{font-size:10px}a{padding:16px 0}b{font-size:18px}p{font-size:14px}}
+nav{display:flex;border-bottom:1px solid var(--rule)}
+nav a{padding:14px 24px;border:0;font-weight:bold}
+nav a[aria-current]{box-shadow:inset 0 -4px var(--peach);background:var(--violet);color:var(--card)}
+.calendar{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px 18px;align-items:start}
+article{border:1px solid var(--rule);border-radius:9px;overflow:hidden;background:var(--card)}
+article h2{margin:0;padding:12px 16px;background:var(--violet);color:var(--card);font-size:23px}
+details+details{border-top:1px solid var(--rule)}
+summary{display:grid;grid-template-columns:58px 1fr 12px;gap:10px;align-items:center;padding:16px 12px;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:hover,details[open] summary{background:var(--wash)}
+summary:after{content:"+";font-size:20px}
+details[open] summary:after{content:"−"}
+summary time{text-align:center;font:bold 11px Arial;text-transform:uppercase;letter-spacing:.08em;color:var(--rust)}
+summary strong{display:block;font: bold 22px Georgia;letter-spacing:-.04em;margin-top:3px}
+summary time.cross-month strong{font-size:14px}
+summary small{display:block;font-size:10px;letter-spacing:.055em}
+.online{color:var(--teal)}
+.pending{color:var(--ochre)}
+.event-title{font:bold 18px/1.2 Georgia;margin-top:4px}
+details p,details a{font-size:15px;margin:12px 16px}
+details a{display:inline-block;padding:4px 0;margin-top:0;font-weight:bold}
+.videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:18px;padding-top:24px}
+.videos a{display:block;padding:0;overflow:hidden;border:1px solid var(--rule);border-radius:9px;background:var(--card)}
+.videos a:hover,.videos a:focus-visible{background:var(--wash)}
+.videos img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--ink)}
+.videos div{padding:14px;overflow-wrap:anywhere}
+.videos h2{font-size:20px}
+.videos small,.videos p{font-size:11px}
+.videos p{margin:12px 0 0;font-weight:bold}
+@media(max-width:400px){nav a{padding:12px 15px}}
+h1,main a h2{color:var(--violet)}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--violet);outline-offset:-3px}
+nav a[aria-current]:focus-visible{outline-color:var(--peach)}
+.location,.videos .location{display:flex;align-items:baseline;gap:7px;padding:0;margin-top:7px;font:600 13px/1.4 Arial,sans-serif;color:var(--teal)}
+.location:before{content:"";width:8px;height:8px;flex:none;border:2px solid currentColor;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-sizing:content-box}
+.paging{text-align:center;padding:24px 0;border-bottom:1px solid var(--rule)}
+.paging output{display:block;font-size:14px;color:var(--violet)}
+.paging button{margin-top:12px;border:0;border-radius:20px;background:var(--violet);color:var(--card);padding:10px 24px;font:bold 14px Arial;cursor:pointer}
+.paging button:hover{background:var(--ink)}
+main b{min-width:3ch}
+.videos .upload{padding:0;margin:5px 0 8px;color:var(--ink);font-size:13px}
+.discover{display:inline-flex;margin-top:16px;padding:10px 16px;border:1px solid var(--rule);border-radius:22px;color:var(--violet);font-weight:bold}
 </style>
-<header>Daily animal news <time>@date</time></header>
+<header>@title <time>@date</time></header>
 <section>
-<div><h1>Paw Press</h1><p>Five picks from the animal kingdom.</p></div>
+<div><h1>Harp Press</h1><p>Harpists, concerts and festivals.</p></div>
 <svg viewBox="0 0 180 140" aria-hidden="true">
-<circle cx="90" cy="81" r="59" fill="#f5bc51"/>
-<path fill="#173f36" d="M32 140Q33 110 52 99Q33 83 38 56L36 15L72 41Q90 35 108 41L144 15L142 56Q147 83 128 99Q147 110 148 140"/>
-<g fill="#faf6ea"><ellipse cx="69" cy="67" rx="12" ry="14"/><ellipse cx="111" cy="67" rx="12" ry="14"/></g>
-<g fill="#173f36"><circle cx="65" cy="68" r="6"/><circle cx="107" cy="68" r="6"/></g>
-<path fill="#ff9777" d="M83 81h14l-7 7z"/>
-<path stroke="#173f36" stroke-width="3" d="M49 82L9 74M49 87L8 94M131 82L171 74M131 87L172 94"/>
-<path fill="#e76a3f" d="M49 101Q90 118 131 101L134 112Q90 129 46 112Z"/>
-<circle cx="90" cy="123" r="9" fill="#f5bc51"/>
+<circle cx="90" cy="81" r="59" fill="var(--peach)"/>
+<path d="M51 29V124M65 36V105M79 44V92M93 45V76M107 40V60M121 32V47" stroke="var(--ink)" stroke-width="2"/>
+<path d="M48 125V22C82 24 80 65 137 18L52 125H78" fill="none" stroke="var(--ink)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 </section>
+<nav aria-label="Harp Press"><a href="/" @news>News</a><a href="/events" @events>Events</a><a href="/videos" @videos>Videos</a></nav>
 <main>@stories</main>
+<div class="paging" hidden><output aria-live="polite"></output><button type="button">Load more</button></div>
 <footer>@status</footer>
+<script>
+(() => {
+  const main = document.querySelector('main');
+  const list = main.querySelector('.calendar, .videos') || main;
+  const months = list.classList.contains('calendar');
+  const unit = months ? 'months' : list === main ? 'stories' : 'videos';
+  const size = months ? 4 : 12;
+  const items = Array.from(list.children);
+  if (!items.length || items[0].matches('p')) return;
+
+  const paging = document.querySelector('.paging');
+  const button = paging.querySelector('button');
+  const status = paging.querySelector('output');
+  const observer = 'IntersectionObserver' in window
+    ? new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting)) more();
+      }, {rootMargin: '0px 0px 320px 0px'})
+    : null;
+
+  let shown = 0;
+  function more(manual = false) {
+    if (shown >= items.length) return;
+    observer?.disconnect();
+    const batch = items.slice(shown, shown + size);
+    list.append(...batch);
+    shown += batch.length;
+    const end = shown === items.length;
+    status.textContent = end ? 'End of list · ' + shown + ' ' + unit
+                             : shown + ' of ' + items.length + ' ' + unit;
+    button.hidden = end;
+    if (manual) (months ? batch[0].querySelector('summary') : batch[0]).focus();
+    if (!end) observer?.observe(paging);
+  }
+
+  list.replaceChildren();
+  paging.hidden = false;
+  button.addEventListener('click', () => more(true));
+  more();
+})();
+</script>
 </html>
