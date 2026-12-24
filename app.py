@@ -61,7 +61,7 @@ def parse(data, source):
 
 def fetch(source, feeds, parser):
     try:
-        request = Request(feeds[source], headers={"User-Agent": "HarpPress/1.0"})
+        request = Request(feeds[source], headers={"User-Agent": "HarpPulse/1.0"})
         with urlopen(request, timeout=8) as response:
             return parser(response.read(4000000), source)
     except Exception as error:

@@ -1,4 +1,4 @@
-# Harp Press
+# Harp Pulse
 
 A local web app that shows harp news, events and performance videos. Click a headline to read the original article.
 
@@ -10,7 +10,7 @@ With Python 3.9 or newer and internet access, run this command from the reposito
 python3 app.py
 ```
 
-Open [Harp Press](http://127.0.0.1:8000). Press Ctrl+C in the terminal to stop the server. No packages or API keys are needed.
+Open [Harp Pulse](http://127.0.0.1:8000). Press Ctrl+C in the terminal to stop the server. No packages or API keys are needed.
 
 ## Scrolling
 
